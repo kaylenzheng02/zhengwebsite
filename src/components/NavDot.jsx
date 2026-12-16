@@ -4,18 +4,18 @@ import './NavDot.css'
 /**
  * Home-page navigation item.
  *
- * At rest it is the 52px ellipse from the Figma design. On hover or keyboard
- * focus it stretches to the 160x49 rounded rectangle ("Rectangle 1-4",
- * radius 24.5 = fully rounded) and reveals its label.
+ * At rest it is the solid 52px ellipse from Figma. On hover it stretches to
+ * the 160px pill and becomes glass. No border, no shadow — depth comes from
+ * the refracted backdrop and the specular sheen.
  *
- * The green circle is drawn in CSS rather than with assets/dot.svg because a
- * stretched <img> would squash the circle into an ellipse instead of keeping
- * the round end caps. The fill is the same flat --color-dot, so the resting
- * state is identical to the exported asset.
+ * The refraction sits on its own layer so that browsers without url() support
+ * in backdrop-filter drop only that declaration and keep the frosted blur.
  */
 export default function NavDot({ to, label }) {
   return (
     <Link to={to} className="navdot">
+      <span className="navdot__refract" aria-hidden="true" />
+      <span className="navdot__sheen" aria-hidden="true" />
       <span className="navdot__label">{label}</span>
     </Link>
   )

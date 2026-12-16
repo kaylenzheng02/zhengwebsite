@@ -28,8 +28,7 @@
  * Specular sheen: a soft diagonal highlight across the top-left, the way light
  * catches the curved face of a glass slug. This is a gradient, not a shadow.
  */
-.navdot::before {
-  content: '';
+.navdot__sheen {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -43,6 +42,27 @@
     rgb(255 255 255 / 0.16) 100%
   );
   transition: opacity 320ms var(--ease);
+}
+
+/*
+ * Edge refraction. Chrome and Edge honour url() in backdrop-filter and bend
+ * the backdrop through the displacement maps; Safari and Firefox ignore this
+ * declaration entirely and the pill stays frosted.
+ */
+.navdot__refract {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  backdrop-filter: url(#liquid-refract);
+  -webkit-backdrop-filter: url(#liquid-refract);
+  transition: opacity 320ms var(--ease);
+}
+
+.navdot:hover .navdot__refract,
+.navdot:focus-visible .navdot__refract {
+  opacity: 1;
 }
 
 .navdot__label {
@@ -70,8 +90,8 @@
   -webkit-backdrop-filter: blur(14px) saturate(180%);
 }
 
-.navdot:hover::before,
-.navdot:focus-visible::before {
+.navdot:hover .navdot__sheen,
+.navdot:focus-visible .navdot__sheen {
   opacity: 1;
 }
 
@@ -99,7 +119,8 @@
     -webkit-backdrop-filter: blur(14px) saturate(180%);
   }
 
-  .navdot::before,
+  .navdot__refract,
+  .navdot__sheen,
   .navdot__label {
     opacity: 1;
   }
