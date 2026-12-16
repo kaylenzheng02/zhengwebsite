@@ -9,10 +9,6 @@
   --color-ink: #000000;       /* body copy */
   --color-dot: #d4e17f;       /* Ellipse fill */
 
-  /* Glass */
-  --glass-tint-solid: #d4e17f;             /* resting pill, per Figma */
-  --glass-tint: rgb(212 225 127 / 0.42);   /* same hue, let the backdrop through */
-
   /* Backdrop haze, matching the Figma frame */
   --haze-rose: #ff002f;
   --haze-lime: #d4e17f;

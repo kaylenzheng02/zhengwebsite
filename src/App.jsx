@@ -1,6 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Background from './components/Background'
-import GlassFilter from './components/GlassFilter'
 import Home from './pages/Home'
 import Work from './pages/Work'
 import Contact from './pages/Contact'
@@ -10,7 +9,6 @@ import About from './pages/About'
 export default function App() {
   return (
     <>
-      <GlassFilter />
       <Background />
       <Routes>
         <Route path="/" element={<Home />} />
