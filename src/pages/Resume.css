@@ -1,0 +1,60 @@
+.resume {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  padding: clamp(1rem, 2vw, 2rem) clamp(1.25rem, 3.472vw, 3.125rem)
+    clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Same pill language as the home nav. */
+.resume__link {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--color-dot);
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: transform 220ms var(--ease);
+}
+
+.resume__link:hover {
+  transform: translateY(-2px);
+}
+
+.resume__doc {
+  flex: 1;
+  width: 100%;
+  min-height: 60vh;
+  border: 0;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.65);
+}
+
+.resume__fallback {
+  margin: 0;
+  padding: 2rem;
+  font-size: 1rem;
+}
+
+.resume__fallback a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .resume__doc {
+    min-height: 50vh;
+  }
+}
