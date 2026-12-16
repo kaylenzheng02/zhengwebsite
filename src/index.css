@@ -13,8 +13,10 @@
   --glass-tint-solid: #d4e17f;             /* resting pill, per Figma */
   --glass-tint: rgb(212 225 127 / 0.42);   /* same hue, let the backdrop through */
 
-  /* Backdrop grain: 0.3 = barely there, 0.9 = printed zine */
-  --grain-opacity: 0.18;
+  /* Backdrop haze, matching the Figma frame */
+  --haze-rose: #ff002f;
+  --haze-lime: #d4e17f;
+  --haze-coral: #ff4d4d;
 
   /* Type — display size drives the layout offsets below */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',

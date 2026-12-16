@@ -1,15 +1,15 @@
 import './Background.css'
 
 /**
- * Ambient backdrop: a soft drifting colour haze plus film grain.
+ * Ambient backdrop: three large blurred colour fields.
+ * Matches the "Web — Home (rest)" frame in Figma exactly.
  */
 export default function Background() {
   return (
     <div className="bg" aria-hidden="true">
-      <div className="bg__orb bg__orb--blue" />
-      <div className="bg__orb bg__orb--green" />
-      <div className="bg__orb bg__orb--sky" />
-      <div className="bg__grain" />
+      <div className="bg__orb bg__orb--rose" />
+      <div className="bg__orb bg__orb--lime" />
+      <div className="bg__orb bg__orb--coral" />
     </div>
   )
 }
