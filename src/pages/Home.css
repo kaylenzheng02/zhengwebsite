@@ -1,0 +1,66 @@
+.home {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--page-inset);
+}
+
+.home__content {
+  display: flex;
+  align-items: center;
+  /* 29px between the name block and the dot column @ 1440 */
+  gap: clamp(1rem, 2.014vw, 1.8125rem);
+}
+
+.home__name {
+  position: relative;
+  margin: 0;
+  font-size: var(--display-size);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: var(--display-tracking);
+  color: var(--color-blue);
+  white-space: nowrap;
+}
+
+/*
+ * The tagline sits inside the display line's box in the design: indented 114px
+ * and dropped 93px from the name's top edge, so it tucks under the descenders.
+ * Offsets are multiples of --display-size (not `em`, which would resolve
+ * against the tagline's own 26px font size) so they hold at every width.
+ */
+.home__tagline {
+  position: absolute;
+  top: calc(var(--display-size) * 0.96875);  /* 93 / 96 */
+  left: calc(var(--display-size) * 1.1875);  /* 114 / 96 */
+  font-size: var(--tagline-size);
+  letter-spacing: var(--tagline-tracking);
+  line-height: normal;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.home__dots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dot-gap);
+}
+
+/* Below the point where the 1440 composition stops fitting, stack it. */
+@media (max-width: 680px) {
+  .home {
+    --display-size: clamp(2.5rem, 13vw, 4rem);
+    --tagline-size: clamp(0.9375rem, 4.1vw, 1.25rem);
+    padding-inline: clamp(1.5rem, 8vw, 3rem);
+  }
+
+  .home__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .home__dots {
+    flex-direction: row;
+  }
+}
