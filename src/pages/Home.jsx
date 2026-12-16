@@ -4,9 +4,9 @@ import './Home.css'
 /** Top to bottom, matching the four ellipses in Figma "Desktop - 1". */
 const NAV_ITEMS = [
   { label: 'work', to: '/work' },
+  { label: 'about', to: '/about' },
   { label: 'contact', to: '/contact' },
   { label: 'resume', to: '/resume' },
-  { label: 'about', to: '/about' },
 ]
 
 /** Figma "Desktop - 1" (node 1:2). */
