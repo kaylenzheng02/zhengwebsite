@@ -1,0 +1,67 @@
+.navdot {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  background: var(--color-dot);
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: width 420ms var(--ease-stretch);
+}
+
+/*
+ * The label is laid out against the pill's FULL width from the start, so it
+ * never slides — the pill simply grows past it and uncovers it.
+ */
+.navdot__label {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--pill-width);
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: var(--pill-label);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-ink);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 200ms var(--ease) 60ms;
+}
+
+.navdot:hover,
+.navdot:focus-visible {
+  width: var(--pill-width);
+}
+
+.navdot:hover .navdot__label,
+.navdot:focus-visible .navdot__label {
+  opacity: 1;
+}
+
+.navdot:active {
+  /* Settle slightly short of full width on press */
+  width: calc(var(--pill-width) - 0.375rem);
+}
+
+/* focus-visible already expands the pill; keep the ring on its own outline */
+.navdot:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 4px;
+}
+
+/*
+ * No hover on touch: show every pill open so the labels are readable
+ * and each target is a full pill rather than a 52px dot.
+ */
+@media (hover: none) {
+  .navdot {
+    width: var(--pill-width);
+  }
+
+  .navdot__label {
+    opacity: 1;
+  }
+}

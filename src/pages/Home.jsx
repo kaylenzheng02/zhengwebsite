@@ -1,5 +1,13 @@
-import Dot from '../components/Dot'
+import NavDot from '../components/NavDot'
 import './Home.css'
+
+/** Top to bottom, matching the four ellipses in Figma "Desktop - 1". */
+const NAV_ITEMS = [
+  { label: 'work', to: '/work' },
+  { label: 'contact', to: '/contact' },
+  { label: 'resume', to: '/resume' },
+  { label: 'about', to: '/about' },
+]
 
 /** Figma "Desktop - 1" (node 1:2). */
 export default function Home() {
@@ -11,12 +19,10 @@ export default function Home() {
           <span className="home__tagline">web development &amp; design</span>
         </h1>
 
-        {/* Four ellipses; in the prototype only the first navigates (-> Desktop - 2). */}
         <nav className="home__dots" aria-label="Main">
-          <Dot to="/work" label="Work" />
-          <Dot />
-          <Dot />
-          <Dot />
+          {NAV_ITEMS.map((item) => (
+            <NavDot key={item.to} to={item.to} label={item.label} />
+          ))}
         </nav>
       </div>
     </main>

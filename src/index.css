@@ -19,10 +19,14 @@
 
   /* Geometry */
   --dot-size: clamp(2.25rem, 3.611vw, 3.25rem); /* 52px @ 1440 */
+  --pill-width: clamp(8.75rem, 11.111vw, 10rem); /* 160px @ 1440 */
+  --pill-label: clamp(0.875rem, 1.25vw, 1.125rem);
   --dot-gap: clamp(0.75rem, 1.319vw, 1.1875rem);/* 19px @ 1440 */
   --page-inset: clamp(1.5rem, 14.861vw, 13.375rem); /* 214px @ 1440 */
 
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Slight overshoot so the dot reads as stretching, not just resizing */
+  --ease-stretch: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
 }

@@ -43,7 +43,13 @@
 .home__dots {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--dot-gap);
+  /*
+   * Pinned to the resting dot width. The pills overflow to the right as they
+   * stretch, so the name beside them never shifts.
+   */
+  width: var(--dot-size);
 }
 
 /* Below the point where the 1440 composition stops fitting, stack it. */
@@ -60,7 +66,9 @@
     gap: clamp(2.5rem, 12vw, 4rem);
   }
 
+  /* Touch layout: the pills are always open, so stack them as a list. */
   .home__dots {
-    flex-direction: row;
+    width: auto;
+    gap: 0.625rem;
   }
 }
