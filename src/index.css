@@ -9,6 +9,14 @@
   --color-ink: #000000;       /* body copy */
   --color-dot: #d4e17f;       /* Ellipse fill */
 
+  /* Glass */
+  --glass-tint-solid: #d4e17f;             /* resting pill, per Figma */
+  --glass-tint: rgb(212 225 127 / 0.42);   /* same hue, let the backdrop through */
+  --glass-rim: rgb(255 255 255 / 0.65);    /* specular edge */
+
+  /* Backdrop grain: 0.3 = barely there, 0.9 = printed zine */
+  --grain-opacity: 0.18;
+
   /* Type — display size drives the layout offsets below */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     Roboto, Helvetica, Arial, sans-serif;
